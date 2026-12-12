@@ -1,0 +1,45 @@
+/* Retro pixel */
+:root{color-scheme:light;--bg:#5bc0eb;--bg2:#5bc0eb;--ink:#1b1b2f;--card:#fffbe8;--line:#1b1b2f;--mute:#1b1b2f;
+--blue:#2c4fff;--blue2:#2c4fff;--sun:#ffd400;--coral:#ff4b3e;--teal:#14a76c;--pink:#e83f9f;--shadow:6px 6px 0 #1b1b2f}
+*{border-radius:0!important}
+body{font:22px/1.2 VT323,monospace;background:
+linear-gradient(#5bc0eb 0 70%,#7bd36b 70% 72%,#3fa34d 72%) fixed;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,rgba(0,0,0,.05) 3px 4px);z-index:30}
+.ps,.logo,.go,.share,.task,li .n,.end h2,.box h2,.stats b,.ends,.hist span{font-family:"Press Start 2P",monospace}
+header{background:#1b1b2f;border-bottom:6px solid #ffd400}
+header::before{width:40px;height:40px;background:#ff4b3e;right:30px;top:20px;transform:none;box-shadow:48px 0 0 #ffd400,24px 24px 0 #14a76c}
+header::after{display:none}
+header p{font-size:22px}
+.logo{font-size:26px;letter-spacing:0;text-shadow:4px 4px 0 #2c4fff}
+.logo svg{shape-rendering:crispEdges}
+.icons button,.icons a{background:#2c4fff;border:3px solid #fff;box-shadow:3px 3px 0 #000}
+.task{font-size:13px;line-height:1.6;border:4px solid #1b1b2f;box-shadow:6px 6px 0 #1b1b2f}
+.task .ico{border:3px solid #1b1b2f;background:#fff}
+.task small{font-size:10px}
+.ends{font-size:9px;color:#1b1b2f}
+li{grid-template-columns:40px 34px 1fr auto;border:4px solid #1b1b2f;box-shadow:6px 6px 0 #1b1b2f;transition:transform .12s steps(3)}
+li .n{width:40px;height:40px;font-size:14px;border:3px solid #1b1b2f;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25)}
+.pic{font-size:24px;image-rendering:pixelated}
+.nm{font-size:24px;font-weight:400}
+.val{font-size:20px;font-weight:400}
+li.c0{--c:#ff4b3e}li.c1{--c:#14a76c}li.c2{--c:#7b3cff}li.c3{--c:#e83f9f}li.c4{--c:#ff8c00}
+li.ok{background:#2c4fff;color:#fff;border-color:#1b1b2f}
+li.sel{box-shadow:6px 6px 0 #ffd400,0 0 0 4px #ffd400}
+li.drag{box-shadow:10px 10px 0 #1b1b2f}
+.mv button{border:3px solid currentColor;font-family:"Press Start 2P",monospace;font-size:12px}
+.go{font-size:15px;background:#ff4b3e;color:#fff;border:4px solid #1b1b2f;box-shadow:6px 6px 0 #1b1b2f;padding:16px}
+.go:active{transform:translate(6px,6px);box-shadow:0 0 0 #1b1b2f}
+.go:disabled{background:#999}
+.row{font-size:20px;color:#1b1b2f}
+.pips i{width:16px;height:16px;border:3px solid #1b1b2f;background:#fff}.pips i.used{background:#ff4b3e}
+.hist span{font-size:10px;padding:4px 6px;border:3px solid #1b1b2f;background:#fff}
+.end,.box{border:4px solid #1b1b2f;box-shadow:8px 8px 0 #1b1b2f}
+.end h2,.box h2{font-size:16px;line-height:1.5}
+.grid b{border:3px solid #1b1b2f;background:#fff}.grid b.y{background:#2c4fff}
+.share{background:#14a76c;border:4px solid #1b1b2f;box-shadow:4px 4px 0 #1b1b2f;font-size:11px}
+.stats b{font-size:18px}.stats div{border:3px solid #1b1b2f;background:#fff}
+.bar i{border:3px solid #1b1b2f}.bar i.me{background:#2c4fff}
+.demo span{border:3px solid #1b1b2f}.demo span.b{background:#2c4fff}
+footer{color:#1b1b2f;font-size:20px}
+.modal{background:rgba(27,27,47,.75);backdrop-filter:none}
+@keyframes pop{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:none}}
