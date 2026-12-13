@@ -18,19 +18,19 @@
 <body>
 <header><div class="wrap">
 <div class="top"><a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="38" width="14" height="20" rx="4" fill="#ffcf33"/><rect x="25" y="24" width="14" height="34" rx="4" fill="#fff"/><rect x="44" y="8" width="14" height="50" rx="4" fill="#ff6b5a"/></svg>Sort<span>day</span></a>
-<div class="icons"><button id="bSnd" aria-label="Turn sound off" title="Sound">🔊</button><button id="bHelp" aria-label="How to play">?</button><button id="bStats" aria-label="Your stats">📊</button></div></div>
+<div class="icons"><button id="bSnd" aria-label="Turn sound off" title="Sound">🔊</button><button id="bHelp" aria-label="How to play">?</button><button id="bArc" aria-label="Past puzzles" title="Past puzzles">🗓️</button><button id="bStats" aria-label="Your stats">📊</button></div></div>
 <p>Five cards. One hidden order. Four tries.</p>
 </div></header>
 <main class="wrap">
 <div class="task" id="task"></div>
-<div class="ends"><span id="eTop"></span><span>drag, tap or use the arrows</span></div>
+<div class="ends"><span id="eTop"></span><span id="eHint">drag, tap or use the arrows</span></div>
 <ol id="list"></ol>
 <button class="go" id="go">Check order</button>
 <div class="row"><span id="tries"></span><span class="hist" id="hist"></span></div>
 <div id="end"></div>
 <div class="ad" id="ad-slot"></div>
 </main>
-<footer class="wrap"><nav><a href="about.html">About</a><a href="privacy.html">Privacy</a><span>A new puzzle every day at midnight, your time.</span></nav></footer>
+<footer class="wrap"><nav><a href="about.html">About</a><a href="privacy.html">Privacy</a><span>A new puzzle every day at midnight, Central European Time.</span></nav></footer>
 
 <div class="modal" id="mHelp" role="dialog" aria-modal="true" aria-labelledby="hHelp"><div class="box">
 <button class="x" data-close aria-label="Close">×</button>
@@ -50,6 +50,13 @@
 <h2 style="font-size:17px">Solved in</h2>
 <div class="bars" id="sBars"></div>
 <p class="next" id="sNext"></p>
+</div></div>
+
+<div class="modal" id="mArc" role="dialog" aria-modal="true" aria-labelledby="hArc"><div class="box">
+<button class="x" data-close aria-label="Close">×</button>
+<h2 id="hArc">Past puzzles</h2>
+<p>Missed a day? Play it here. Past puzzles don't change your streak.</p>
+<div class="arc" id="aList"></div>
 </div></div>
 
 <canvas id="fx" aria-hidden="true"></canvas>

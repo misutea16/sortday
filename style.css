@@ -34,7 +34,7 @@ li .n{width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;f
 li.c0{--c:var(--coral)}li.c1{--c:var(--teal)}li.c2{--c:var(--blue2)}li.c3{--c:var(--pink)}li.c4{--c:#f08c00}
 li.ok{background:linear-gradient(120deg,var(--blue),var(--blue2));border-color:transparent;color:#fff}
 li.ok .n{background:#fff;color:var(--blue)}
-li.ok.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+li.ok.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) backwards}
 li.sel{border-color:var(--sun);box-shadow:0 0 0 4px var(--sun),var(--shadow);transform:translateY(-3px) scale(1.02)}
 li.drag{z-index:5;cursor:grabbing;transition:none;box-shadow:0 18px 30px rgba(0,0,0,.25);scale:1.04}
 li.shake{animation:shake .4s}
@@ -90,3 +90,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:14px}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){li,.go{transition:none}li.ok.pop,li.shake,.end,.box{animation:none}}
+.prac{margin-top:10px;display:block}
+.arc{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.arc a{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--bg,#fff)}
+.arc a:hover,.arc a:focus{outline:3px solid var(--blue);outline-offset:1px}
+.arc a.cur{border-color:var(--blue)}
+.arc b{min-width:38px;font-variant-numeric:tabular-nums}
+.arc span{flex:1;font-size:14px;line-height:1.25;color:var(--mute)}
+.arc em{font-style:normal;font-weight:800;font-size:13px;white-space:nowrap}
+.arc em.w{color:#14a76c}.arc em.l{color:#e2463b}

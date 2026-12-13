@@ -5,8 +5,14 @@ function $(s){return document.querySelector(s)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var now=new Date(),start=new Date(S[0],S[1]-1,S[2]);
-var day=Math.max(1,Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/864e5)+1);
+var TZ="Europe/Berlin",FMT=null;
+try{FMT=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"})}catch(e){}
+function zp(t){var o={};if(FMT){FMT.formatToParts(t).forEach(function(p){if(p.type!=="literal")o[p.type]=+p.value});if(o.hour===24)o.hour=0}else{o={year:t.getFullYear(),month:t.getMonth()+1,day:t.getDate(),hour:t.getHours(),minute:t.getMinutes(),second:t.getSeconds()}}return o}
+function dayAt(t){var b=zp(t);return Math.max(1,Math.round((Date.UTC(b.year,b.month-1,b.day)-Date.UTC(S[0],S[1]-1,S[2]))/864e5)+1)}
+function nextRoll(t){var b=zp(t),off=Date.UTC(b.year,b.month-1,b.day,b.hour,b.minute,b.second)-Math.floor(t/1000)*1000,m=Date.UTC(b.year,b.month-1,b.day+1)-off,c=zp(new Date(m));if(c.hour!==0){var off2=Date.UTC(c.year,c.month-1,c.day,c.hour,c.minute,c.second)-m;m=Date.UTC(b.year,b.month-1,b.day+1)-off2}return m}
+var today=dayAt(new Date());
+var pm=/[?&]d=(\d+)/.exec(location.search),PR=pm&&+pm[1]>=1&&+pm[1]<today?+pm[1]:-1;
+var day=PR>0?PR:today;
 var puz=P[(day-1)%P.length];
 var seed=day*9301+49297;function rnd(){seed=(seed*233280+12345)%2147483647;return seed/2147483647}
 var correct=puz.it.map(function(x,i){return i});
@@ -38,7 +44,7 @@ if($("#bSnd")){$("#bSnd").onclick=function(){muted=!muted;store("sortday-mute",m
 /* ---------- puzzle header ---------- */
 var ICONS=[[/year|founded|invented|launch|release|completed|birth|first flight/i,"📅"],[/depth|deep|dive/i,"🌊"],[/height|tall/i,"📏"],[/speed|fast/i,"⚡"],[/temperature|melting|boiling/i,"🌡️"],[/weight|pregnan/i,"⚖️"],[/sun|orbit|moon|earth/i,"🪐"],[/distance|london/i,"🧭"],[/area|population|neighbour/i,"🌍"],[/lifespan|length of time|heart/i,"⏳"],[/length|thick|wingspan|diameter/i,"📐"],[/density|atomic|volume/i,"🧪"],[/calorie|caffeine/i,"☕"],[/power|voltage/i,"🔋"],[/pressure/i,"🎈"],[/players|passengers|legs|sides|letters/i,"🔢"]];
 var ico="🧩";for(var k=0;k<ICONS.length;k++)if(ICONS[k][0].test(puz.q)){ico=ICONS[k][1];break}
-$("#task").innerHTML='<span class="ico" aria-hidden="true">'+ico+'</span><span><span id="tq"></span><small>Sortday #'+day+'</small></span>';
+$("#task").innerHTML='<span class="ico" aria-hidden="true">'+ico+'</span><span><span id="tq"></span><small>'+'Sortday #'+day+(PR>0?' · past puzzle':'')+'</small></span>';
 $("#tq").textContent=puz.q;
 var how=puz.q.split(",")[1];if($("#eTop"))$("#eTop").textContent="▲ "+(how?how.trim():"first");
 
@@ -70,7 +76,7 @@ $("#list").addEventListener("pointerdown",function(e){if(st.done||e.button>0||e.
   var items=[].slice.call($("#list").children),r=li.getBoundingClientRect();
   D={li:li,i:+li.dataset.i,y:e.clientY,on:false,slot:(r.height||64)+10,items:items,to:+li.dataset.i,id:e.pointerId}});
 window.addEventListener("pointermove",function(e){if(!D||e.pointerId!==D.id)return;var dy=e.clientY-D.y;
-  if(!D.on){if(Math.abs(dy)<7)return;D.on=true;D.li.classList.add("drag");try{D.li.setPointerCapture(D.id)}catch(x){}SFX.pick();sel=null}
+  if(!D.on){if(Math.abs(dy)<7)return;D.on=true;D.items.forEach(function(el){el.classList.remove("pop","shake");el.style.animation="none"});D.li.classList.add("drag");try{D.li.setPointerCapture(D.id)}catch(x){}SFX.pick();sel=null}
   e.preventDefault();
   D.li.style.transform="translateY("+dy+"px)";
   var to=Math.max(0,Math.min(4,D.i+Math.round(dy/D.slot)));
@@ -86,10 +92,10 @@ $("#go").onclick=function(){if(st.done)return;
   var c=0;r.forEach(function(ok,i){if(ok)SFX.hit(i,c++);else SFX.miss(i)});
   if(r.every(Boolean)||st.hist.length>=4){st.done=true;record();if(r.every(Boolean)){SFX.win();setTimeout(confetti,500)}else SFX.lose()}
   reveal=true;save();
-  if(st.done){draw();setTimeout(function(){open("mStats")},1800)}else draw()};
+  if(st.done){draw();if(PR<0)setTimeout(function(){open("mStats")},1800)}else draw()};
 
 function record(){
-  if(stats.lastDay===day)return;
+  if(PR>0||stats.lastDay===day)return;
   var won=st.hist[st.hist.length-1].every(Boolean);
   stats.played++;stats.lastDay=day;
   if(won){stats.wins++;stats.dist[st.hist.length-1]++;stats.cur=(stats.lastWin===day-1)?stats.cur+1:1;stats.lastWin=day;stats.max=Math.max(stats.max,stats.cur)}
@@ -97,20 +103,26 @@ function record(){
   store("sortday-stats",stats);
 }
 function shareText(){var won=st.hist[st.hist.length-1].every(Boolean);
-  return "Sortday #"+day+" "+(won?st.hist.length:"X")+"/4\n"+st.hist.map(function(h){return h.map(function(x){return x?"🟦":"⬜"}).join("")}).join("\n")}
+  return "Sortday #"+day+(PR>0?" (past)":"")+" "+(won?st.hist.length:"X")+"/4\n"+st.hist.map(function(h){return h.map(function(x){return x?"🟦":"⬜"}).join("")}).join("\n")+"\n"+location.host+location.pathname.replace(/index\.html$/,"")}
 function end(){var won=st.hist[st.hist.length-1].every(Boolean),txt=shareText();
   var grid=st.hist.map(function(h){return"<div>"+h.map(function(x){return'<b class="'+(x?"y":"")+'"></b>'}).join("")+"</div>"}).join("");
-  $("#end").innerHTML='<div class="end"><h2>'+(won?["First try! 🤯","Sharp! 🔥","Nice one! ✨","Just in time! 😅"][st.hist.length-1]:"Not today 🫠")+'</h2><div>'+(won?"Sortday #"+day+" solved in "+st.hist.length+" of 4.":"Here is the right order.")+'</div><div class="grid" aria-label="Your result">'+grid+'</div><pre id="txt"></pre><button class="share" id="cp">Copy result</button> <span id="cpn" aria-live="polite"></span><p class="next">Next puzzle in <b class="cd"></b></p></div>';
+  $("#end").innerHTML='<div class="end"><h2>'+(won?["First try! 🤯","Sharp! 🔥","Nice one! ✨","Just in time! 😅"][st.hist.length-1]:"Not today 🫠")+'</h2><div>'+(won?"Sortday #"+day+" solved in "+st.hist.length+" of 4.":"Here is the right order.")+'</div><div class="grid" aria-label="Your result">'+grid+'</div><pre id="txt"></pre><button class="share" id="cp">'+(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Share result':'Copy result')+'</button> <span id="cpn" aria-live="polite"></span><p class="next">'+(PR>0?'<a href="./">Back to today\'s puzzle</a>':'Next puzzle in <b class="cd"></b>')+'</p>'+(today>1?'<button class="share prac" id="prac">Play past puzzles</button>':'')+'</div>';
   $("#txt").textContent=txt;
+  if($("#prac"))$("#prac").onclick=function(){open("mArc")};
+  if($("#eHint"))$("#eHint").textContent=PR>0?"past puzzle done":"solved, cards are locked";
   $("#cp").onclick=function(){var n=$("#cpn");function fb(){n.textContent="Select the text to copy it";var p=$("#txt");p.style.position="static";p.style.whiteSpace="pre-wrap";p.style.font="inherit";p.style.fontSize="20px"}
+    if(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({text:txt}).catch(function(){});return}
     if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){n.textContent="Copied ✓";SFX.pick()},fb);else fb()};
   $("#list").innerHTML=correct.map(function(id,i){var it=puz.it[id];return '<li class="ok c'+id+'" style="cursor:auto"><span class="n">'+(i+1)+'</span>'+pic(it)+'<span class="nm">'+esc(it[0])+'<span class="val">'+esc(it[2])+'</span></span><span></span></li>'}).join("");
   tick();
 }
-function tick(){var t=new Date(),m=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1),s=Math.max(0,Math.floor((m-t)/1000));
+function tick(){var t=new Date(),m=nextRoll(t),s=Math.max(0,Math.floor((m-t)/1000));
   var txt=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(function(x){return(x<10?"0":"")+x}).join(":");
   document.querySelectorAll(".cd").forEach(function(e){e.textContent=txt});
-  if(s===0&&!tick.r){tick.r=1;setTimeout(function(){location.reload()},1500)}}
+  if(PR<0&&!tick.r&&dayNow()!==day){tick.r=1;setTimeout(function(){location.reload()},s===0?1500:0)}}
+function dayNow(){return dayAt(new Date())}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()});
+window.addEventListener("focus",tick);
 setInterval(tick,1000);
 
 /* ---------- confetti ---------- */
@@ -129,12 +141,18 @@ function drawStats(){
   $("#sBars").innerHTML=stats.dist.map(function(v,i){return'<div class="bar"><span>'+(i<4?i+1:"X")+'</span><i class="'+(i===meIdx?"me":"")+'" style="width:'+Math.max(8,100*v/mx)+'%">'+v+'</i></div>'}).join("");
   $("#sNext").innerHTML=st.done?'Next puzzle in <b class="cd"></b>':"Finish today's puzzle to add it here.";tick();
 }
-function open(id){if(id==="mStats")drawStats();$("#"+id).classList.add("open");var b=$("#"+id+" .x");if(b)b.focus()}
+function drawArc(){var h="";
+  for(var n=today;n>=1;n--){var q=P[(n-1)%P.length].q,v=store("sortday-"+n),tag;
+    if(v&&v.done){var w=v.hist[v.hist.length-1].every(Boolean);tag=w?'<em class="w">'+v.hist.length+'/4</em>':'<em class="l">X/4</em>'}else if(v&&v.hist&&v.hist.length)tag='<em>'+v.hist.length+'/4…</em>';else tag='<em>Play</em>';
+    h+='<a class="'+(n===day?"cur":"")+'" href="'+(n===today?"./":"?d="+n)+'"><b>#'+n+'</b><span>'+esc(n===today?"Today":q)+'</span>'+tag+'</a>'}
+  $("#aList").innerHTML=h}
+function open(id){if(id==="mStats")drawStats();if(id==="mArc")drawArc();$("#"+id).classList.add("open");var b=$("#"+id+" .x");if(b)b.focus()}
 function closeAll(){document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open")})}
 document.querySelectorAll(".modal").forEach(function(m){m.addEventListener("click",function(e){if(e.target===m||e.target.closest("[data-close]"))closeAll()})});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
 $("#bHelp").onclick=function(){open("mHelp")};
 $("#bStats").onclick=function(){open("mStats")};
+if($("#bArc"))$("#bArc").onclick=function(){open("mArc")};
 if(!store("sortday-seen")){store("sortday-seen",1);open("mHelp")}
 draw();
 })();
