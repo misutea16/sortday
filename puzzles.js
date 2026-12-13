@@ -2707,6 +2707,12 @@ window.SORTDAY_PUZZLES=[
 "📜"
 ],
 [
+"Ottoman state founded",
+1299,
+"about 1299",
+"🏛️"
+],
+[
 "Columbus reaches the Americas",
 1492,
 "1492",
@@ -2717,12 +2723,6 @@ window.SORTDAY_PUZZLES=[
 1776,
 "1776",
 "🇺🇸"
-],
-[
-"First modern Olympic Games",
-1896,
-"1896",
-"🏅"
 ],
 [
 "End of World War II",

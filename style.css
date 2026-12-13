@@ -101,3 +101,5 @@ footer nav{display:flex;flex-wrap:wrap;gap:14px}
 .arc em.w{color:#14a76c}.arc em.l{color:#e2463b}
 #list li:focus-visible{outline:4px solid var(--sun,#ffd400);outline-offset:3px}
 button:focus-visible,a:focus-visible{outline:3px solid var(--sun,#ffd400);outline-offset:2px}
+.icons .lang{font-family:"Press Start 2P",monospace;font-size:11px}
+.share.pic{margin-left:6px}

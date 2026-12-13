@@ -14,6 +14,13 @@ var today=dayAt(new Date());
 var pm=/[?&]d=(\d+)/.exec(location.search),PR=pm&&+pm[1]>=1&&+pm[1]<today?+pm[1]:-1;
 var day=PR>0?PR:today;
 var puz=P[(day-1)%P.length];
+var TRL=window.SORTDAY_LANG==="tr",TRP=TRL&&window.SORTDAY_TR||null;
+function L(en,tr){return TRL?tr:en}
+function trOf(n){return TRP?TRP[(n-1)%P.length]:null}
+var tp=trOf(day);
+function nm(id){return tp?tp.n[id]:puz.it[id][0]}
+function dv(id){return tp?tp.d[id]:puz.it[id][2]}
+var QT=tp?tp.q:puz.q;
 var seed=day*9301+49297;function rnd(){seed=(seed*233280+12345)%2147483647;return seed/2147483647}
 var correct=puz.it.map(function(x,i){return i});
 var order;do{order=correct.slice().sort(function(){return rnd()-.5})}while(order.every(function(v,i){return v===i}));
@@ -38,15 +45,15 @@ var SFX={
   win:function(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.35,"triangle",.14,.6+i*.09)})},
   lose:function(){tone(330,.3,"sawtooth",.06,.6,220);tone(247,.45,"sawtooth",.06,.9,165)}
 };
-function setSnd(){var b=$("#bSnd");if(!b)return;b.textContent=muted?"🔇":"🔊";b.setAttribute("aria-label",muted?"Turn sound on":"Turn sound off")}
+function setSnd(){var b=$("#bSnd");if(!b)return;b.textContent=muted?"🔇":"🔊";b.setAttribute("aria-label",muted?L("Turn sound on","Sesi aç"):L("Turn sound off","Sesi kapat"))}
 if($("#bSnd")){$("#bSnd").onclick=function(){muted=!muted;store("sortday-mute",muted);setSnd();if(!muted)SFX.pick()};setSnd()}
 
 /* ---------- puzzle header ---------- */
 var ICONS=[[/year|founded|invented|launch|release|completed|birth|first flight/i,"📅"],[/depth|deep|dive/i,"🌊"],[/height|tall/i,"📏"],[/speed|fast/i,"⚡"],[/temperature|melting|boiling/i,"🌡️"],[/weight|pregnan/i,"⚖️"],[/sun|orbit|moon|earth/i,"🪐"],[/distance|london/i,"🧭"],[/area|population|neighbour/i,"🌍"],[/lifespan|length of time|heart/i,"⏳"],[/length|thick|wingspan|diameter/i,"📐"],[/density|atomic|volume/i,"🧪"],[/calorie|caffeine/i,"☕"],[/power|voltage/i,"🔋"],[/pressure/i,"🎈"],[/players|passengers|legs|sides|letters/i,"🔢"]];
 var ico="🧩";for(var k=0;k<ICONS.length;k++)if(ICONS[k][0].test(puz.q)){ico=ICONS[k][1];break}
-$("#task").innerHTML='<span class="ico" aria-hidden="true">'+ico+'</span><span><span id="tq"></span><small>'+'Sortday #'+day+(PR>0?' · past puzzle':'')+'</small></span>';
-$("#tq").textContent=puz.q;
-var how=puz.q.split(",")[1];if($("#eTop"))$("#eTop").textContent="▲ "+(how?how.trim():"first");
+$("#task").innerHTML='<span class="ico" aria-hidden="true">'+ico+'</span><span><span id="tq"></span><small>'+'Sortday #'+day+(PR>0?L(' · past puzzle',' · geçmiş bulmaca'):'')+'</small></span>';
+$("#tq").textContent=QT;
+var how=QT.split(",")[1];if($("#eTop"))$("#eTop").textContent="▲ "+(how?how.trim():L("first","ilk"));
 
 function pic(it){return it[3]?'<span class="pic" aria-hidden="true">'+it[3]+"</span>":""}
 function save(){store(KEY,st)}
@@ -54,10 +61,10 @@ function draw(){
   var last=st.hist[st.hist.length-1];
   $("#list").innerHTML=st.order.map(function(id,i){var it=puz.it[id],ok=last&&last[i];
     var cls="c"+id+(ok?" ok":"")+(sel===i?" sel":"")+(reveal&&ok?" pop":"")+(reveal&&!ok&&last?" shake":"");
-    return '<li class="'+cls+'" data-i="'+i+'" tabindex="0" aria-label="'+esc((i+1)+". "+it[0]+(ok?", right place":"")+(sel===i?", picked":""))+'" style="animation-delay:'+(reveal?i*110:0)+'ms"><span class="n">'+(ok?"✓":i+1)+'</span>'+pic(it)+'<span class="nm">'+esc(it[0])+'</span><span class="mv"><button data-u="'+i+'" aria-label="Move up" '+(i===0?"disabled":"")+'>↑</button><button data-d="'+i+'" aria-label="Move down" '+(i===4?"disabled":"")+'>↓</button></span></li>'}).join("");
+    return '<li class="'+cls+'" data-i="'+i+'" tabindex="0" aria-label="'+esc((i+1)+". "+nm(id)+(ok?L(", right place",", doğru yerde"):"")+(sel===i?L(", picked",", seçili"):""))+'" style="animation-delay:'+(reveal?i*110:0)+'ms"><span class="n">'+(ok?"✓":i+1)+'</span>'+pic(it)+'<span class="nm">'+esc(nm(id))+'</span><span class="mv"><button data-u="'+i+'" aria-label="'+L("Move up","Yukarı taşı")+'" '+(i===0?"disabled":"")+'>↑</button><button data-d="'+i+'" aria-label="'+L("Move down","Aşağı taşı")+'" '+(i===4?"disabled":"")+'>↓</button></span></li>'}).join("");
   reveal=false;
   $("#go").disabled=st.done;
-  $("#tries").innerHTML=st.done?"":'<span class="pips" aria-label="Try '+(st.hist.length+1)+' of 4">'+[0,1,2,3].map(function(i){return'<i class="'+(i<st.hist.length?"used":"")+'"></i>'}).join("")+"</span>";
+  $("#tries").innerHTML=st.done?"":'<span class="pips" aria-label="'+L("Try "+(st.hist.length+1)+" of 4",(st.hist.length+1)+". deneme, 4 hakkın var")+'">'+[0,1,2,3].map(function(i){return'<i class="'+(i<st.hist.length?"used":"")+'"></i>'}).join("")+"</span>";
   $("#hist").innerHTML=st.hist.map(function(h){return"<span>"+h.filter(Boolean).length+"/5</span>"}).join("");
   if(st.done)end();
 }
@@ -110,17 +117,18 @@ function record(){
   store("sortday-stats",stats);
 }
 function shareText(){var won=st.hist[st.hist.length-1].every(Boolean);
-  return "Sortday #"+day+(PR>0?" (past)":"")+" "+(won?st.hist.length:"X")+"/4\n"+st.hist.map(function(h){return h.map(function(x){return x?"🟦":"⬜"}).join("")}).join("\n")+"\n"+location.host+location.pathname.replace(/index\.html$/,"")}
+  return "Sortday #"+day+(PR>0?L(" (past)"," (geçmiş)"):"")+" "+(won?st.hist.length:"X")+"/4\n"+st.hist.map(function(h){return h.map(function(x){return x?"🟦":"⬜"}).join("")}).join("\n")+"\n"+location.host+location.pathname.replace(/index\.html$/,"")}
 function end(){var won=st.hist[st.hist.length-1].every(Boolean),txt=shareText();
   var grid=st.hist.map(function(h){return"<div>"+h.map(function(x){return'<b class="'+(x?"y":"")+'"></b>'}).join("")+"</div>"}).join("");
-  $("#end").innerHTML='<div class="end"><h2>'+(won?["First try! 🤯","Sharp! 🔥","Nice one! ✨","Just in time! 😅"][st.hist.length-1]:"Not today 🫠")+'</h2><div>'+(won?"Sortday #"+day+" solved in "+st.hist.length+" of 4.":"Here is the right order.")+'</div><div class="grid" aria-label="Your result">'+grid+'</div><pre id="txt"></pre><button class="share" id="cp">'+(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Share result':'Copy result')+'</button> <span id="cpn" aria-live="polite"></span><p class="next">'+(PR>0?'<a href="./">Back to today\'s puzzle</a>':'Next puzzle in <b class="cd"></b>')+'</p>'+(today>1?'<button class="share prac" id="prac">Play past puzzles</button>':'')+'</div>';
+  $("#end").innerHTML='<div class="end"><h2>'+(won?(TRL?["İlk denemede! 🤯","Keskin zekâ! 🔥","Güzel! ✨","Son anda! 😅"]:["First try! 🤯","Sharp! 🔥","Nice one! ✨","Just in time! 😅"])[st.hist.length-1]:L("Not today 🫠","Bugün olmadı 🫠"))+'</h2><div>'+(won?L("Sortday #"+day+" solved in "+st.hist.length+" of 4.","Sortday #"+day+", 4 denemenin "+st.hist.length+". denemesinde çözüldü."):L("Here is the right order.","Doğru sıra bu."))+'</div><div class="grid" aria-label="'+L("Your result","Sonucun")+'">'+grid+'</div><pre id="txt"></pre><button class="share" id="cp">'+(MOB&&navigator.share?L('Share result','Sonucu paylaş'):L('Copy result','Sonucu kopyala'))+'</button> <button class="share pic" id="img">'+(MOB&&navigator.canShare?L('Share picture','Resmi paylaş'):L('Save picture','Resmi indir'))+'</button> <span id="cpn" aria-live="polite"></span><p class="next">'+(PR>0?'<a href="./">'+L("Back to today's puzzle","Bugünün bulmacasına dön")+'</a>':L('Next puzzle in','Yeni bulmacaya')+' <b class="cd"></b>'+L('',' kaldı'))+'</p>'+(today>1?'<button class="share prac" id="prac">'+L("Play past puzzles","Geçmiş bulmacaları oyna")+'</button>':'')+'</div>';
   $("#txt").textContent=txt;
   if($("#prac"))$("#prac").onclick=function(){open("mArc")};
-  if($("#eHint"))$("#eHint").textContent=PR>0?"past puzzle done":"solved, cards are locked";
-  $("#cp").onclick=function(){var n=$("#cpn");function fb(){n.textContent="Select the text to copy it";var p=$("#txt");p.style.position="static";p.style.whiteSpace="pre-wrap";p.style.font="inherit";p.style.fontSize="20px"}
-    if(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({text:txt}).catch(function(){});return}
-    if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){n.textContent="Copied ✓";SFX.pick()},fb);else fb()};
-  $("#list").innerHTML=correct.map(function(id,i){var it=puz.it[id];return '<li class="ok c'+id+'" style="cursor:auto"><span class="n">'+(i+1)+'</span>'+pic(it)+'<span class="nm">'+esc(it[0])+'<span class="val">'+esc(it[2])+'</span></span><span></span></li>'}).join("");
+  if($("#eHint"))$("#eHint").textContent=PR>0?L("past puzzle done","geçmiş bulmaca bitti"):L("solved, cards are locked","bitti, kartlar kilitli");
+  $("#cp").onclick=function(){var n=$("#cpn");function fb(){n.textContent=L("Select the text to copy it","Kopyalamak için metni seç");var p=$("#txt");p.style.position="static";p.style.whiteSpace="pre-wrap";p.style.font="inherit";p.style.fontSize="20px"}
+    if(MOB&&navigator.share){navigator.share({text:txt}).catch(function(){});return}
+    if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){n.textContent=L("Copied ✓","Kopyalandı ✓");SFX.pick()},fb);else fb()};
+  $("#list").innerHTML=correct.map(function(id,i){var it=puz.it[id];return '<li class="ok c'+id+'" style="cursor:auto"><span class="n">'+(i+1)+'</span>'+pic(it)+'<span class="nm">'+esc(nm(id))+'<span class="val">'+esc(dv(id))+'</span></span><span></span></li>'}).join("");
+  $("#img").onclick=shareCard;cardBlob=null;setTimeout(prepCard,0);
   tick();
 }
 function tick(){var t=new Date(),m=nextRoll(t),s=Math.max(0,Math.floor((m-t)/1000));
@@ -131,6 +139,33 @@ function dayNow(){return dayAt(new Date())}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()});
 window.addEventListener("focus",tick);
 setInterval(tick,1000);
+
+/* ---------- result picture ---------- */
+var MOB=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent),cardBlob=null;
+function drawCard(){var cv=document.createElement("canvas");cv.width=cv.height=1080;var c=cv.getContext&&cv.getContext("2d");if(!c)return null;
+  var PX='"Press Start 2P", monospace',VT='VT323, monospace',W=1080,won=st.hist[st.hist.length-1].every(Boolean);
+  c.fillStyle="#5bc0eb";c.fillRect(0,0,W,W);c.fillStyle="#7bd36b";c.fillRect(0,968,W,14);c.fillStyle="#3fa34d";c.fillRect(0,982,W,98);
+  c.fillStyle="#1b1b2f";c.fillRect(0,0,W,170);c.fillStyle="#ffd400";c.fillRect(0,170,W,12);
+  c.textAlign="center";c.textBaseline="middle";c.font="64px "+PX;c.fillStyle="#2c4fff";c.fillText("SORTDAY",W/2+6,92);c.fillStyle="#fff";c.fillText("SORTDAY",W/2,86);
+  c.fillStyle="#1b1b2f";c.font="44px "+PX;c.fillText("#"+day+"  "+(won?st.hist.length:"X")+"/4",W/2,262);
+  c.font="46px "+VT;var words=QT.split(" "),lines=[""],k;for(k=0;k<words.length;k++){var t=(lines[lines.length-1]+" "+words[k]).trim();if(c.measureText(t).width>900&&lines[lines.length-1])lines.push(words[k]);else lines[lines.length-1]=t}
+  lines.slice(0,2).forEach(function(l,i){c.fillText(l,W/2,330+i*46)});
+  var hl=won?(TRL?["İLK DENEMEDE!","KESKİN ZEKÂ!","GÜZEL!","SON ANDA!"]:["FIRST TRY!","SHARP!","NICE ONE!","JUST IN TIME!"])[st.hist.length-1]:L("NOT TODAY","BUGÜN OLMADI");
+  c.font="34px "+PX;c.fillStyle=won?"#14a76c":"#ff4b3e";c.fillText(hl,W/2+4,lines.length>1?446:420);c.fillStyle="#fff";c.fillText(hl,W/2,lines.length>1?442:416);
+  var rows=st.hist.length,S=104,G=24,gw=5*S+4*G,top=480+(400-(rows*S+(rows-1)*G))/2;
+  st.hist.forEach(function(h,r){h.forEach(function(x,i){var X=(W-gw)/2+i*(S+G),Y=top+r*(S+G);
+    c.fillStyle="#1b1b2f";c.fillRect(X+8,Y+8,S,S);c.fillRect(X,Y,S,S);c.fillStyle=x?"#2c4fff":"#fffbe8";c.fillRect(X+8,Y+8,S-16,S-16)})});
+  c.fillStyle="#1b1b2f";c.font="24px "+PX;c.fillText(L("CAN YOU BEAT IT?","SEN DE DENE!"),W/2,930);
+  c.fillStyle="#fff";c.font="40px "+VT;c.fillText(location.host+location.pathname.replace(/index\.html$/,""),W/2,1032);
+  return cv}
+function prepCard(){var go=function(){var cv=drawCard();if(cv&&cv.toBlob)cv.toBlob(function(b){cardBlob=b},"image/png")};
+  if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('44px "Press Start 2P"'),document.fonts.load('46px VT323')]).then(go,go);else go()}
+function shareCard(){var n=$("#cpn"),name="sortday-"+day+".png";
+  if(!cardBlob){var cv=drawCard();if(!cv){n.textContent=L("Pictures don't work in this browser","Bu tarayıcıda resim oluşturulamıyor");return}
+    try{var a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}return}
+  if(MOB&&navigator.canShare&&window.File){var f=new File([cardBlob],name,{type:"image/png"});if(navigator.canShare({files:[f]})){navigator.share({files:[f],text:shareText()}).catch(function(){});return}}
+  var u=URL.createObjectURL(cardBlob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  n.textContent=L("Picture saved ✓","Resim indirildi ✓");SFX.pick()}
 
 /* ---------- confetti ---------- */
 function confetti(){var cv=$("#fx");if(calm||!cv||!cv.getContext)return;var c=cv.getContext("2d");if(!c)return;
@@ -143,15 +178,15 @@ function confetti(){var cv=$("#fx");if(calm||!cv||!cv.getContext)return;var c=cv
 /* ---------- modals ---------- */
 function drawStats(){
   var pct=stats.played?Math.round(100*stats.wins/stats.played):0;
-  $("#sNums").innerHTML=[[stats.played,"Played"],[pct,"Win %"],[stats.cur+(stats.cur>1?"🔥":""),"Streak"],[stats.max,"Best streak"]].map(function(x){return"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("");
+  $("#sNums").innerHTML=[[stats.played,L("Played","Oynanan")],[pct,L("Win %","Kazanma %")],[stats.cur+(stats.cur>1?"🔥":""),L("Streak","Seri")],[stats.max,L("Best streak","En iyi seri")]].map(function(x){return"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("");
   var mx=Math.max.apply(null,stats.dist.concat([1])),meIdx=st.done&&stats.lastDay===day?(st.hist[st.hist.length-1].every(Boolean)?st.hist.length-1:4):-1;
   $("#sBars").innerHTML=stats.dist.map(function(v,i){return'<div class="bar"><span>'+(i<4?i+1:"X")+'</span><i class="'+(i===meIdx?"me":"")+'" style="width:'+Math.max(8,100*v/mx)+'%">'+v+'</i></div>'}).join("");
-  $("#sNext").innerHTML=st.done?'Next puzzle in <b class="cd"></b>':"Finish today's puzzle to add it here.";tick();
+  $("#sNext").innerHTML=st.done?L('Next puzzle in','Yeni bulmacaya')+' <b class="cd"></b>'+L('',' kaldı'):L("Finish today's puzzle to add it here.","Buraya eklenmesi için bugünün bulmacasını bitir.");tick();
 }
 function drawArc(){var h="";
-  for(var n=today;n>=1;n--){var q=P[(n-1)%P.length].q,v=store("sortday-"+n),tag;
-    if(v&&v.done){var w=v.hist[v.hist.length-1].every(Boolean);tag=w?'<em class="w">'+v.hist.length+'/4</em>':'<em class="l">X/4</em>'}else if(v&&v.hist&&v.hist.length)tag='<em>'+v.hist.length+'/4…</em>';else tag='<em>Play</em>';
-    h+='<a class="'+(n===day?"cur":"")+'" href="'+(n===today?"./":"?d="+n)+'"><b>#'+n+'</b><span>'+esc(n===today?"Today":q)+'</span>'+tag+'</a>'}
+  for(var n=today;n>=1;n--){var q=trOf(n)?trOf(n).q:P[(n-1)%P.length].q,v=store("sortday-"+n),tag;
+    if(v&&v.done){var w=v.hist[v.hist.length-1].every(Boolean);tag=w?'<em class="w">'+v.hist.length+'/4</em>':'<em class="l">X/4</em>'}else if(v&&v.hist&&v.hist.length)tag='<em>'+v.hist.length+'/4…</em>';else tag='<em>'+L("Play","Oyna")+'</em>';
+    h+='<a class="'+(n===day?"cur":"")+'" href="'+(n===today?"./":"?d="+n)+'"><b>#'+n+'</b><span>'+esc(n===today?L("Today","Bugün"):q)+'</span>'+tag+'</a>'}
   $("#aList").innerHTML=h}
 function open(id){if(id==="mStats")drawStats();if(id==="mArc")drawArc();$("#"+id).classList.add("open");var b=$("#"+id+" .x");if(b)b.focus()}
 function closeAll(){document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open")})}
