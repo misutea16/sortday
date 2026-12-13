@@ -99,3 +99,5 @@ footer nav{display:flex;flex-wrap:wrap;gap:14px}
 .arc span{flex:1;font-size:14px;line-height:1.25;color:var(--mute)}
 .arc em{font-style:normal;font-weight:800;font-size:13px;white-space:nowrap}
 .arc em.w{color:#14a76c}.arc em.l{color:#e2463b}
+#list li:focus-visible{outline:4px solid var(--sun,#ffd400);outline-offset:3px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun,#ffd400);outline-offset:2px}

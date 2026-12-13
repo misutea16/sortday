@@ -54,7 +54,7 @@ function draw(){
   var last=st.hist[st.hist.length-1];
   $("#list").innerHTML=st.order.map(function(id,i){var it=puz.it[id],ok=last&&last[i];
     var cls="c"+id+(ok?" ok":"")+(sel===i?" sel":"")+(reveal&&ok?" pop":"")+(reveal&&!ok&&last?" shake":"");
-    return '<li class="'+cls+'" data-i="'+i+'" style="animation-delay:'+(reveal?i*110:0)+'ms"><span class="n">'+(ok?"✓":i+1)+'</span>'+pic(it)+'<span class="nm">'+esc(it[0])+'</span><span class="mv"><button data-u="'+i+'" aria-label="Move up" '+(i===0?"disabled":"")+'>↑</button><button data-d="'+i+'" aria-label="Move down" '+(i===4?"disabled":"")+'>↓</button></span></li>'}).join("");
+    return '<li class="'+cls+'" data-i="'+i+'" tabindex="0" aria-label="'+esc((i+1)+". "+it[0]+(ok?", right place":"")+(sel===i?", picked":""))+'" style="animation-delay:'+(reveal?i*110:0)+'ms"><span class="n">'+(ok?"✓":i+1)+'</span>'+pic(it)+'<span class="nm">'+esc(it[0])+'</span><span class="mv"><button data-u="'+i+'" aria-label="Move up" '+(i===0?"disabled":"")+'>↑</button><button data-d="'+i+'" aria-label="Move down" '+(i===4?"disabled":"")+'>↓</button></span></li>'}).join("");
   reveal=false;
   $("#go").disabled=st.done;
   $("#tries").innerHTML=st.done?"":'<span class="pips" aria-label="Try '+(st.hist.length+1)+' of 4">'+[0,1,2,3].map(function(i){return'<i class="'+(i<st.hist.length?"used":"")+'"></i>'}).join("")+"</span>";
@@ -68,6 +68,13 @@ $("#list").addEventListener("click",function(e){if(st.done)return;if(dragged){dr
   if(u){SFX.swap();return swap(+u.dataset.u,+u.dataset.u-1)}if(d){SFX.swap();return swap(+d.dataset.d,+d.dataset.d+1)}
   var li=e.target.closest("li");if(!li)return;var i=+li.dataset.i;
   if(sel===null){sel=i;SFX.pick();draw()}else if(sel===i){sel=null;draw()}else{SFX.swap();swap(sel,i)}});
+
+/* ---------- keyboard: arrows move the focused card, Enter or Space picks and swaps ---------- */
+function focusCard(i){var el=$('#list li[data-i="'+i+'"]');if(el)el.focus()}
+$("#list").addEventListener("keydown",function(e){if(st.done)return;var li=e.target.closest("li");if(!li||e.target.closest("button"))return;var i=+li.dataset.i;
+  if((e.key==="ArrowUp"||e.key==="ArrowLeft")&&i>0){e.preventDefault();SFX.swap();swap(i,i-1);focusCard(i-1)}
+  else if((e.key==="ArrowDown"||e.key==="ArrowRight")&&i<4){e.preventDefault();SFX.swap();swap(i,i+1);focusCard(i+1)}
+  else if(e.key==="Enter"||e.key===" "){e.preventDefault();if(sel===null){sel=i;SFX.pick();draw()}else if(sel===i){sel=null;draw()}else{SFX.swap();swap(sel,i)}focusCard(i)}});
 
 /* ---------- drag to reorder ---------- */
 var D=null;

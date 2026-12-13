@@ -30,6 +30,7 @@ AdSense `github.io` adreslerini kabul etmiyor, bu yüzden bir alan adı lazım (
 2. Alan adı panelinde DNS kayıtlarını ekle: ana alan adı için GitHub'ın dört `A` kaydı (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153), `www` için `KULLANICI-ADIN.github.io` gösteren bir `CNAME` kaydı.
 3. Reponun **Settings > Pages > Custom domain** kutusuna alan adını yaz ve kaydet. GitHub repoya kendisi bir `CNAME` dosyası ekler.
 4. DNS oturunca aynı sayfada **Enforce HTTPS** kutusunu işaretle.
+5. `index.html` içindeki `og:image` satırında `https://misutea16.github.io/sortday/og.png` yazıyor. Kendi alan adına geçince bunu `https://alanadin.com/og.png` yap, yoksa paylaşılan linklerde resim çıkmaz.
 
 ## AdSense
 
@@ -49,3 +50,11 @@ AdSense `github.io` adreslerini kabul etmiyor, bu yüzden bir alan adı lazım (
 ```
 
 Liste bittiğinde baştan döner. 59 bulmaca yaklaşık iki ay yeter.
+
+## Yeni bulmaca saati
+
+Yeni bulmaca herkes için Orta Avrupa saatiyle gece 00:00'da gelir (Türkiye saatiyle 01:00 veya 02:00). Bu `game.js` içindeki `TZ="Europe/Berlin"` satırından gelir.
+
+## Bulmacalar
+
+`puzzles.js` içinde 136 bulmaca var. Her gün sıradaki bulmaca gelir, bitince baştan başlar. Yeni bulmacayı listenin **sonuna** ekle; araya eklemek geçmiş günlerin bulmacasını değiştirir. Her bulmacada 5 kart vardır ve kartlar doğru sırayla yazılır (ikinci sayı sıralama için kullanılır, sitede görünmez).
