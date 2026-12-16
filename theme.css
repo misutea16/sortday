@@ -45,3 +45,44 @@ footer{color:#1b1b2f;font-size:20px}
 .modal{background:rgba(27,27,47,.75);backdrop-filter:none}
 @keyframes pop{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:none}}
 @media(max-width:520px){.top{flex-wrap:wrap;row-gap:10px}.icons{flex-wrap:wrap}}
+/* Wide screens only: pixel scenery and side panels beside the game column.
+   Every class here starts with sd- so nothing touches the game cards (li.c0-c4). */
+.sd-side,.sd-scene{display:none}
+@media(min-width:1200px){
+.sd-scene{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sd-scene i{position:absolute;display:block}
+.sd-sun{width:56px;height:56px;right:5%;top:150px;background:#ffd400;box-shadow:0 0 0 8px #ffb000,0 0 0 16px rgba(255,212,0,.35)}
+.sd-cl{width:96px;height:24px;left:-200px;background:#fff;box-shadow:6px 6px 0 rgba(27,27,47,.18)}
+.sd-cl::before,.sd-cl::after{content:"";position:absolute;background:#fff}
+.sd-cl::before{width:48px;height:24px;left:24px;top:-24px}
+.sd-cl::after{width:24px;height:12px;left:56px;top:-12px}
+.sd-cl1{top:120px;animation:sd-drift 95s linear infinite}
+.sd-cl2{top:260px;scale:1.5;animation:sd-drift 130s linear -40s infinite}
+.sd-cl3{top:200px;scale:.75;animation:sd-drift 80s linear -65s infinite}
+.sd-cl4{top:380px;animation:sd-drift 150s linear -100s infinite}
+@keyframes sd-drift{from{translate:0 0}to{translate:calc(100vw + 400px) 0}}
+.sd-hill{bottom:30vh;background:#3fa34d}
+.sd-hill::before{content:"";position:absolute;background:inherit;left:25%;width:50%;height:24px;top:-24px}
+.sd-hill1{left:0;width:18vw;height:72px}
+.sd-hill2{left:12vw;width:12vw;height:40px;background:#2f8a3d}
+.sd-hill3{right:0;width:20vw;height:88px}
+.sd-hill4{right:15vw;width:10vw;height:48px;background:#2f8a3d}
+.sd-side{display:block;position:absolute;top:170px;z-index:1;width:min(260px,calc(50vw - 340px));box-sizing:border-box;padding:16px;background:#fffbe8;color:#1b1b2f;border:4px solid #1b1b2f;box-shadow:6px 6px 0 #1b1b2f;font:20px/1.2 VT323,monospace}
+.sd-left{right:calc(50% + 316px)}
+.sd-right{left:calc(50% + 316px)}
+.sd-side h3{font:12px/1.5 "Press Start 2P",monospace;margin:0 0 10px;padding-bottom:8px;border-bottom:4px solid #ffd400}
+.sd-side h4{font:10px/1.5 "Press Start 2P",monospace;margin:14px 0 8px}
+.sd-steps p{margin:0 0 6px;padding-left:14px;position:relative}
+.sd-steps p::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;background:#1b1b2f}
+.sd-keys{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:0;align-items:center}
+.sd-keys dt{font:9px/1 "Press Start 2P",monospace;background:#fff;border:2px solid #1b1b2f;box-shadow:2px 2px 0 #1b1b2f;padding:5px 6px;text-align:center}
+.sd-keys dd{margin:0}
+.sd-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sd-nums div{background:#5bc0eb;border:3px solid #1b1b2f;padding:8px 4px;text-align:center}
+.sd-nums b{display:block;font:16px/1.3 "Press Start 2P",monospace}
+.sd-nums span{font-size:18px}
+.sd-next{margin:12px 0 0}.sd-next b{font:12px "Press Start 2P",monospace;display:block;margin-top:4px}
+.sd-btn{display:block;width:100%;margin-top:10px;padding:10px 6px;font:9px/1.4 "Press Start 2P",monospace;background:#2c4fff;color:#fff;border:3px solid #1b1b2f;box-shadow:3px 3px 0 #1b1b2f;cursor:pointer}
+.sd-btn:active{transform:translate(3px,3px);box-shadow:none}
+}
+@media(min-width:1200px) and (prefers-reduced-motion:reduce){.sd-cl{animation:none!important}.sd-cl1{left:4%}.sd-cl2{left:auto;right:6%}.sd-cl3{left:12%}.sd-cl4{left:auto;right:14%}}
