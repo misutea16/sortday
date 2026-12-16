@@ -19,8 +19,9 @@ function L(en,tr){return TRL?tr:en}
 function trOf(n){return TRP?TRP[(n-1)%P.length]:null}
 var tp=trOf(day);
 function nm(id){return tp?tp.n[id]:puz.it[id][0]}
-function dv(id){return tp?tp.d[id]:puz.it[id][2]}
-var QT=tp?tp.q:puz.q;
+var PI=(day-1)%P.length,SH=window.SORTDAY_SHOW||function(x){return x},SHQ=window.SORTDAY_SHOWQ||function(x){return x};
+function dv(id){return SH(tp?tp.d[id]:puz.it[id][2],PI)}
+var QT=SHQ(tp?tp.q:puz.q,PI);
 var seed=day*9301+49297;function rnd(){seed=(seed*233280+12345)%2147483647;return seed/2147483647}
 var correct=puz.it.map(function(x,i){return i});
 var order;do{order=correct.slice().sort(function(){return rnd()-.5})}while(order.every(function(v,i){return v===i}));
@@ -184,7 +185,7 @@ function drawStats(){
   $("#sNext").innerHTML=st.done?L('Next puzzle in','Yeni bulmaca')+' <b class="cd"></b>'+L('',' sonra'):L("Finish today's puzzle to add it here.","Bugünkü bulmacayı bitirince burada görünür.");tick();
 }
 function drawArc(){var h="";
-  for(var n=today;n>=1;n--){var q=trOf(n)?trOf(n).q:P[(n-1)%P.length].q,v=store("sortday-"+n),tag;
+  for(var n=today;n>=1;n--){var q=SHQ(trOf(n)?trOf(n).q:P[(n-1)%P.length].q,(n-1)%P.length),v=store("sortday-"+n),tag;
     if(v&&v.done){var w=v.hist[v.hist.length-1].every(Boolean);tag=w?'<em class="w">'+v.hist.length+'/4</em>':'<em class="l">X/4</em>'}else if(v&&v.hist&&v.hist.length)tag='<em>'+v.hist.length+'/4…</em>';else tag='<em>'+L("Play","Oyna")+'</em>';
     h+='<a class="'+(n===day?"cur":"")+'" href="'+(n===today?"./":"?d="+n)+'"><b>#'+n+'</b><span>'+esc(n===today?L("Today","Bugün"):q)+'</span>'+tag+'</a>'}
   $("#aList").innerHTML=h}

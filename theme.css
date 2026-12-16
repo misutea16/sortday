@@ -1,5 +1,5 @@
 /* Retro pixel */
-:root{color-scheme:light;--bg:#5bc0eb;--bg2:#5bc0eb;--ink:#1b1b2f;--card:#fffbe8;--line:#1b1b2f;--mute:#1b1b2f;
+:root{color-scheme:only light;--bg:#5bc0eb;--bg2:#5bc0eb;--ink:#1b1b2f;--card:#fffbe8;--line:#1b1b2f;--mute:#1b1b2f;
 --blue:#2c4fff;--blue2:#2c4fff;--sun:#ffd400;--coral:#ff4b3e;--teal:#14a76c;--pink:#e83f9f;--shadow:6px 6px 0 #1b1b2f}
 *{border-radius:0!important}
 body{font:22px/1.2 VT323,monospace;background:
@@ -13,10 +13,10 @@ header p{font-size:22px}
 .logo{font-size:26px;letter-spacing:0;text-shadow:4px 4px 0 #2c4fff}
 .logo svg{shape-rendering:crispEdges}
 .icons button,.icons a{background:#2c4fff;border:3px solid #fff;box-shadow:3px 3px 0 #000}
-.task{font-size:13px;line-height:1.6;border:4px solid #1b1b2f;box-shadow:6px 6px 0 #1b1b2f}
+.task{font-size:13px;line-height:1.6;color:#1b1b2f;border:4px solid #1b1b2f;box-shadow:6px 6px 0 #1b1b2f}
 .task .ico{border:3px solid #1b1b2f;background:#fff}
-.task small{font-size:10px}
-.ends{font-size:9px;color:#1b1b2f}
+.task small{font-size:10px;color:#1b1b2f;opacity:1}
+.ends{font-size:9px;color:#fff;text-shadow:2px 2px 0 #1b1b2f}
 li{grid-template-columns:40px 34px 1fr auto;border:4px solid #1b1b2f;box-shadow:6px 6px 0 #1b1b2f;transition:transform .12s steps(3)}
 li .n{width:40px;height:40px;font-size:14px;border:3px solid #1b1b2f;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25)}
 .pic{font-size:24px;image-rendering:pixelated}
@@ -43,3 +43,4 @@ li.drag{box-shadow:10px 10px 0 #1b1b2f}
 footer{color:#1b1b2f;font-size:20px}
 .modal{background:rgba(27,27,47,.75);backdrop-filter:none}
 @keyframes pop{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:none}}
+@media(max-width:520px){.top{flex-wrap:wrap;row-gap:10px}.icons{flex-wrap:wrap}}
