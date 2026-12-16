@@ -115,7 +115,7 @@ function record(){
   stats.played++;stats.lastDay=day;
   if(won){stats.wins++;stats.dist[st.hist.length-1]++;stats.cur=(stats.lastWin===day-1)?stats.cur+1:1;stats.lastWin=day;stats.max=Math.max(stats.max,stats.cur)}
   else{stats.dist[4]++;stats.cur=0}
-  store("sortday-stats",stats);drawSide();
+  store("sortday-stats",stats);
 }
 function shareText(){var won=st.hist[st.hist.length-1].every(Boolean);
   return "Sortday #"+day+(PR>0?L(" (past)"," (geçmiş)"):"")+" "+(won?st.hist.length:"X")+"/4\n"+st.hist.map(function(h){return h.map(function(x){return x?"🟦":"⬜"}).join("")}).join("\n")+"\n"+location.host+location.pathname.replace(/index\.html$/,"")}
@@ -189,8 +189,6 @@ function drawArc(){var h="";
     if(v&&v.done){var w=v.hist[v.hist.length-1].every(Boolean);tag=w?'<em class="w">'+v.hist.length+'/4</em>':'<em class="l">X/4</em>'}else if(v&&v.hist&&v.hist.length)tag='<em>'+v.hist.length+'/4…</em>';else tag='<em>'+L("Play","Oyna")+'</em>';
     h+='<a class="'+(n===day?"cur":"")+'" href="'+(n===today?"./":"?d="+n)+'"><b>#'+n+'</b><span>'+esc(n===today?L("Today","Bugün"):q)+'</span>'+tag+'</a>'}
   $("#aList").innerHTML=h}
-function drawSide(){var e=$("#pNums");if(!e)return;var pct=stats.played?Math.round(100*stats.wins/stats.played):0;
-  e.innerHTML=[[stats.played,L("Played","Oynanan")],[pct,L("Win %","Kazanma %")],[stats.cur,L("Streak","Seri")],[stats.max,L("Best","En uzun")]].map(function(x){return"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("")}
 function open(id){if(id==="mStats")drawStats();if(id==="mArc")drawArc();$("#"+id).classList.add("open");var b=$("#"+id+" .x");if(b)b.focus()}
 function closeAll(){document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open")})}
 document.querySelectorAll(".modal").forEach(function(m){m.addEventListener("click",function(e){if(e.target===m||e.target.closest("[data-close]"))closeAll()})});
@@ -198,10 +196,6 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()})
 $("#bHelp").onclick=function(){open("mHelp")};
 $("#bStats").onclick=function(){open("mStats")};
 if($("#bArc"))$("#bArc").onclick=function(){open("mArc")};
-if($("#pHelp"))$("#pHelp").onclick=function(){open("mHelp")};
-if($("#pStats"))$("#pStats").onclick=function(){open("mStats")};
-if($("#pArc"))$("#pArc").onclick=function(){open("mArc")};
-drawSide();
 if(!store("sortday-seen")){store("sortday-seen",1);open("mHelp")}
 draw();
 })();
